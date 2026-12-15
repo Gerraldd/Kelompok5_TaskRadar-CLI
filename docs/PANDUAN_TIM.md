@@ -23,9 +23,9 @@ Masalah yang diselesaikan: mahasiswa sering bingung menentukan tugas mana yang h
 
 ## 🖥️ 2. Prototipe Alur Sistem & Tampilan CLI (Acuan Output Tim)
 
-Gunakan prototipe ini sebagai patokan agar tampilan input/output tiap kavling di `main.cpp` seragam dan nyambung dari awal sampai akhir.
+Gunakan prototipe ini sebagai patokan agar tampilan input/output tiap bagian di `main.cpp` seragam dan nyambung dari awal sampai akhir.
 
-### 📌 Menu Utama (`Zona Orang A`)
+### 📌 Menu Utama (`Bagian Orang A`)
 Saat aplikasi dijalankan, `muatData()` otomatis membaca data lama dari file, lalu menampilkan menu utama:
 
 ```text
@@ -46,7 +46,7 @@ Pilih menu: _
 
 ---
 
-### 🔹 Fitur 1: Tambah Tugas Baru (`Kavling Orang B — tambahTugas`)
+### 🔹 Fitur 1: Tambah Tugas Baru (`Bagian Orang B — tambahTugas`)
 User menginput nama tugas, mata kuliah, sisa hari *deadline* (`>= 0`), dan tingkat kesulitan (`1–10`). Program menghitung skor pakai `hitungSkor()`, memberi label `tentukanStatus()`, dan mengisi tanggal otomatis lewat `ambilTanggalSekarang()`.
 
 ```text
@@ -65,7 +65,7 @@ Tingkat Sulit (1-10) : 9
 
 ---
 
-### 🔹 Fitur 2: Lihat Urutan Prioritas Tugas (`Kavling Orang C — lihatPrioritas`)
+### 🔹 Fitur 2: Lihat Urutan Prioritas Tugas (`Bagian Orang C — lihatPrioritas`)
 Program memanggil `urutkanPrioritasRekursif()` untuk mengurutkan array dari skor terbesar ke terkecil, lalu menampilkan tabel rapi beserta rekomendasi tugas nomor 1.
 
 ```text
@@ -81,7 +81,7 @@ Rekomendasi TaskRadar: Segera selesaikan "Projek Akhir Pemdas" terlebih dahulu!
 
 ---
 
-### 🔹 Fitur 3: Edit Data Tugas / Perpanjang Deadline (`Kavling Orang D — editTugas`)
+### 🔹 Fitur 3: Edit Data Tugas / Perpanjang Deadline (`Bagian Orang D — editTugas`)
 User memilih nomor tugas dari daftar singkat, lalu memperbarui `sisaHari` dan `tingkatSulit` menggunakan *pointer* `Tugas* t` serta menghitung ulang `skorUrgensi` lewat `hitungSkor()`.
 
 ```text
@@ -102,7 +102,7 @@ Masukkan tingkat sulit baru (1-10): 9
 
 ---
 
-### 🔹 Fitur 4: Tandai Tugas Selesai (`Kavling Orang D — hapusTugas`)
+### 🔹 Fitur 4: Tandai Tugas Selesai (`Bagian Orang D — hapusTugas`)
 User memilih nomor tugas yang sudah selesai, melakukan konfirmasi `(y/n)`, lalu data dihapus dengan menggeser elemen array ke kiri.
 
 ```text
@@ -119,7 +119,7 @@ Yakin ingin menghapus "Latihan Soal Kalkulus"? (y/n): y
 
 ---
 
-### 🔹 Fitur 5: Cetak Jadwal Prioritas ke File (`Kavling Orang F — cetakJadwal`)
+### 🔹 Fitur 5: Cetak Jadwal Prioritas ke File (`Bagian Orang F — cetakJadwal`)
 Program mengurutkan daftar terbaru lewat `urutkanPrioritasRekursif()` lalu menuliskan hasilnya ke file `jadwal_prioritas.txt` lengkap dengan tanggal cetak dari `ambilTanggalSekarang()`.
 
 **Tampilan di CLI:**
@@ -137,7 +137,7 @@ Program mengurutkan daftar terbaru lewat `urutkanPrioritasRekursif()` lalu menul
 
 ---
 
-### 🔹 Menu 0: Simpan & Keluar (`Kavling Orang E — simpanData & muatData`)
+### 🔹 Menu 0: Simpan & Keluar (`Bagian Orang E — simpanData & muatData`)
 Saat user memilih `0`, `simpanData()` menulis seluruh tugas tersisa ke `data_tugas.txt` agar bisa dimuat lagi oleh `muatData()` ketika program dibuka kembali.
 
 **Tampilan di CLI:**
@@ -160,26 +160,26 @@ Makalah Sejarah|Pendidikan Umum|5|3|6|15/12/2026
 Karena ini adalah proyek mata kuliah Pemrograman Dasar, seluruh kode berada di **1 file tunggal (`main.cpp`)** dengan aturan ketat berikut:
 * **Library yang BOLEH dipakai hanya:** `<iostream>`, `<string>`, `<cmath>`, `<ctime>`, `<cstring>`, `<cstdint>`, dan `<fstream>`.
 * **DILARANG KERAS** menambahkan header STL lain seperti `<vector>`, `<algorithm>`, `<iomanip>`, `<sstream>`, `<limits>`, atau `<cstdlib>`. *(Fungsi pembantu dan struct sudah disiapkan oleh Ketua di bagian atas `main.cpp`).*
-* **Disiplin Kavling:** Setiap anggota **HANYA boleh mengedit kode di dalam batas komentar `KAVLING` miliknya sendiri** di `main.cpp` agar tidak merusak pekerjaan teman dan terhindar dari *Merge Conflict*.
+* **Disiplin Wilayah Kerja:** Setiap anggota **HANYA boleh mengedit kode di dalam batas komentar bagian miliknya sendiri** di `main.cpp` agar tidak merusak pekerjaan teman dan terhindar dari *Merge Conflict*.
 * **Materi Wajib & Bonus yang Diterapkan:** Kondisional, Perulangan, Array, Fungsi, File (`<fstream>`), Struct, Pointer, dan Rekursif.
 
 ---
 
 ## 👥 4. Daftar Anggota & Pembagian Tugas
 
-*(Catatan: Tugas di luar Ketua dibagi secara acak dan dipetakan langsung ke kavling fungsi di dalam `main.cpp`)*
+*(Catatan: Tugas di luar Ketua dibagi secara acak dan dipetakan langsung ke bagian fungsi di dalam `main.cpp`)*
 
 | No | NIM & Nama Lengkap | Alias | Peran & Wilayah di `main.cpp` | Tugas Spesifik yang Dikerjakan | Branch GitHub |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Gerrawr** | **Orang A (Ketua / Integrator)**<br>*Zona Atas & Bawah (`main`)* | Setup repo GitHub & `.gitignore`, membuat `struct Tugas`, `inputAngka()`, `ambilTanggalSekarang()`, menu `main()`, serta me-*review* & me-*merge* Pull Request. | `main` *(setup awal)* / `fix/...` |
-| 2 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Eita** | **Kavling Orang B**<br>*Skor & Tambah Tugas* | Mengisi fungsi `hitungSkor()` (pakai `round()` dari `<cmath>` & jaga `sisaHari <= 0`), `tentukanStatus()`, dan `tambahTugas()` *(Create)*. | `feat/kavling-b-tambah` |
-| 3 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Hanmanuk** | **Kavling Orang C**<br>*Rekursif Sort & Lihat* | Mengisi fungsi `swapTugas()` (pakai Pointer), `urutkanPrioritasRekursif()` (*Bubble Sort Rekursif*), dan `lihatPrioritas()` *(Read)*. | `feat/kavling-c-prioritas` |
-| 4 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Meph** | **Kavling Orang D**<br>*Edit & Hapus Tugas* | Mengisi fungsi `editTugas()` *(Update via Pointer & hitung ulang skor)* dan `hapusTugas()` *(Delete dengan pergeseran array)*. | `feat/kavling-d-edit-hapus` |
-| 5 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **SeeD** | **Kavling Orang E**<br>*Save & Load File* | Mengisi fungsi `simpanData()` (`ofstream` ke `data_tugas.txt` dengan pemisah `|`) dan `muatData()` (`ifstream`, `getline`, `stoi`). | `feat/kavling-e-file` |
-| 6 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **BasBot** | **Kavling Orang F**<br>*Ekspor, QA & Docs* | Mengisi fungsi `cetakJadwal()` (ekspor ke `jadwal_prioritas.txt`), membuat `README.md`, dan memimpin uji coba cari *bug* (*QA Testing*) sebelum demo. | `feat/kavling-f-ekspor` |
+| 1 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Gerrawr** | **Orang A (Ketua / Integrator)**<br>*Zona Atas & Bawah (`main`)* | Setup repo GitHub & `.gitignore`, membuat `struct Tugas`, `inputAngka()`, `ambilTanggalSekarang()`, menu `main()`, serta me-*review* & me-*merge* Pull Request. | `main` *(setup awal)* / `fix/menu-utama` |
+| 2 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Eita** | **Bagian Orang B**<br>*Skor & Tambah Tugas* | Mengisi fungsi `hitungSkor()` (pakai `round()` dari `<cmath>` & jaga `sisaHari <= 0`), `tentukanStatus()`, dan `tambahTugas()` *(Create)*. | `feat/tambah-tugas` |
+| 3 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Hanmanuk** | **Bagian Orang C**<br>*Rekursif Sort & Lihat* | Mengisi fungsi `swapTugas()` (pakai Pointer), `urutkanPrioritasRekursif()` (*Bubble Sort Rekursif*), dan `lihatPrioritas()` *(Read)*. | `feat/prioritas-rekursif` |
+| 4 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **Meph** | **Bagian Orang D**<br>*Edit & Hapus Tugas* | Mengisi fungsi `editTugas()` *(Update via Pointer & hitung ulang skor)* dan `hapusTugas()` *(Delete dengan pergeseran array)*. | `feat/edit-hapus-tugas` |
+| 5 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **SeeD** | **Bagian Orang E**<br>*Save & Load File* | Mengisi fungsi `simpanData()` (`ofstream` ke `data_tugas.txt` dengan pemisah tanda pipa/pipe) dan `muatData()` (`ifstream`, `getline`, `stoi`). | `feat/save-load-file` |
+| 6 | `[Isi NIM]` - `[Isi Nama Lengkap]` | **BasBot** | **Bagian Orang F**<br>*Ekspor, QA & Docs* | Mengisi fungsi `cetakJadwal()` (ekspor ke `jadwal_prioritas.txt`), membuat `README.md`, dan memimpin uji coba cari *bug* (*QA Testing*) sebelum demo. | `feat/ekspor-jadwal` |
 
 > **Urutan Ketergantungan (Info Penting):**
-> Fungsi milik **Eita (Kavling B)** dipakai oleh **Hanmanuk (Kavling C)** dan **Meph (Kavling D)**, sedangkan fungsi **Hanmanuk (Kavling C)** dipakai oleh **BasBot (Kavling F)**. Karena letaknya sudah disusun berurutan dari atas ke bawah di `main.cpp`, kalian tetap bisa ngoding paralel dan melakukan *update* setelah Pull Request teman sebelumnya di-*merge* ke `main`.
+> Fungsi milik **Eita (Bagian B)** dipakai oleh **Hanmanuk (Bagian C)** dan **Meph (Bagian D)**, sedangkan fungsi **Hanmanuk (Bagian C)** dipakai oleh **BasBot (Bagian F)**. Karena letaknya sudah disusun berurutan dari atas ke bawah di `main.cpp`, kalian tetap bisa ngoding paralel dan melakukan *update* setelah Pull Request teman sebelumnya di-*merge* ke `main`.
 
 ---
 
@@ -207,12 +207,12 @@ git pull origin main
 ### Langkah 3: Buat Branch Khusus Tugasmu
 Pindah ke jalur kerjamu sendiri sesuai nama branch di tabel di atas (contoh untuk Eita):
 ```bash
-git checkout -b feat/kavling-b-tambah
+git checkout -b feat/tambah-tugas
 ```
-*(Jika branch sudah pernah dibuat sebelumnya, cukup ketik `git checkout feat/kavling-b-tambah` tanpa `-b` lagi).*
+*(Jika branch sudah pernah dibuat sebelumnya, cukup ketik `git checkout feat/tambah-tugas` tanpa `-b` lagi).*
 
 ### Langkah 4: Ngoding & Wajib Tes Compile ke Folder `build/`!
-* Buka `main.cpp` dan isi **hanya** bagian di dalam batas komentar kavlingmu (jangan hapus batas komentarnya!).
+* Buka `main.cpp` dan isi **hanya** bagian di dalam batas komentar wilayah tugasmu (jangan hapus batas komentarnya!).
 * Sebelum di-upload, **wajib tes compile dan jalankan program** di laptopmu. Supaya file hasil *compile* (terutama di Linux) rapi dan otomatis terabaikan oleh `.gitignore`, arahkan hasil *compile* ke dalam folder `build/`:
   * **Untuk Linux / Mac / Git Bash:**
     ```bash
@@ -239,13 +239,13 @@ git commit -m "feat: implementasi fungsi tambahTugas dan hitungSkor"
 ### Langkah 6: Kirim ke GitHub (Push)
 Upload branch kamu ke GitHub:
 ```bash
-git push origin feat/kavling-b-tambah
+git push origin feat/tambah-tugas
 ```
 
 ### Langkah 7: Buat Pull Request (PR)
 1. Buka halaman repository di website GitHub.
 2. Klik tombol hijau **Compare & pull request** yang muncul.
-3. Tulis judul PR yang jelas (misal: `feat: tambah fitur Kavling B`), lalu klik **Create pull request**.
+3. Tulis judul PR yang jelas (misal: `feat: tambah fitur hitungSkor dan tambahTugas`), lalu klik **Create pull request**.
 4. Kabari **Gerrawr (Ketua)** di grup agar PR kamu dicek dan di-*merge* ke `main`.
 5. Setelah PR di-*merge*, ulangi **Langkah 2** sebelum mengerjakan perbaikan atau tugas berikutnya.
 
@@ -283,7 +283,7 @@ Format: `<tipe>: <penjelasan singkat dengan kata kerja aktif>`
 
 Sebelum menekan tombol *Create Pull Request* di GitHub, pastikan 5 hal ini sudah aman:
 - [ ] Kode sudah berhasil di-*compile* dan dijalankan tanpa error di laptop sendiri.
-- [ ] Hanya mengedit kode di dalam kavling tugas sendiri (tidak menyentuh kavling teman).
+- [ ] Hanya mengedit kode di dalam bagian tugas sendiri (tidak menyentuh bagian teman).
 - [ ] Tidak memakai library terlarang (`<vector>`, `<algorithm>`, `<iomanip>`, `<sstream>`, `<limits>`, `<cstdlib>`).
 - [ ] Pesan `git commit` sudah memakai standar **Conventional Commits**.
 - [ ] Sudah cek `git status` — folder `build/`, file *binary* (`main`, `TaskRadar`, `*.exe`, `*.out`), serta `data_tugas.txt` tidak ikut masuk ke dalam *commit*.
