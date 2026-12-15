@@ -12,3 +12,7 @@ data_tugas.txt
 
 # Agar file hasil data jadwal prioritas tidak masuk ke GitHub
 jadwal_prioritas.txt
+
+# Agar file kompilasi main dan folder build/ tidakm asuk ke GitHub
+main
+build/

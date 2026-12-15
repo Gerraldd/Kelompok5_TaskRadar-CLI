@@ -12,7 +12,7 @@ using namespace std;
 */
 
 /*
-    Orang A (Muhammad Geral Herpavy - 26051204152):
+    Orang A (Gerrawr):
     KONSTANTA, STRUCT & FUNGSI BANTU
     (Jangan diubah tanpa diskusi tim)
 */
@@ -201,7 +201,7 @@ void cetakJadwal(Tugas* daftar, int jmlTugas) {
 
 
 /* 
-    Orang A (Muhammad Geral Herpavy - 26051204152):
+    Orang A (Gerrawr):
     MENU UTAMA & PROGRAM UTAMA
 */
 
