@@ -1,0 +1,14 @@
+# Windows - agar file .exe tidak masuk ke GitHub
+*.exe
+
+# Linux/MacOS - agar file .out tidak masuk ke GitHub
+*.out
+
+# Agar file object tidak masuk ke GitHub
+*.o
+
+# Agar file hasil data tugas lokal tidak masuk ke GitHub
+data_tugas.txt
+
+# Agar file hasil data jadwal prioritas tidak masuk ke GitHub
+jadwal_prioritas.txt
