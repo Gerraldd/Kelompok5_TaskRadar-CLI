@@ -335,7 +335,6 @@ int main() {
         cout << "0. Simpan Data & Keluar" << "\n";
         cout << "Pilih opsi: ";
         cin >> pilihan;
-        pilihan = inputAngka(); 
 
         switch (pilihan) {
             case 1:
