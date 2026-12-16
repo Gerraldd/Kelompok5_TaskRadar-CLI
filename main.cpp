@@ -243,16 +243,16 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
     }
 
     int index = nomor - 1;
-    char konfirmasi;
+    string konfirmasi;
     cout << "Apakah Anda yakin ingin menghapus tugas [" << daftar[index].nama << "]? (y/n): "; 
-    cin >> konfirmasi;
-    while (konfirmasi != 'y' && konfirmasi != 'Y' && konfirmasi != 'n' && konfirmasi != 'N') {
+    getline(cin, konfirmasi);
+    while (konfirmasi != "y" && konfirmasi != "Y" && konfirmasi != "n" && konfirmasi != "N") {
         cout << "Input tidak valid. Masukkan 'y' untuk ya atau 'n' untuk tidak: ";
-        cin >> konfirmasi;
+        getline(cin, konfirmasi);
     }
 
     // 4. Jika 'y', geser elemen array ke kiri mulai dari idx hingga *jmlTugas - 2, lalu (*jmlTugas)--
-    if (konfirmasi == 'y' || konfirmasi == 'Y') {
+    if (konfirmasi == "y" || konfirmasi == "Y") {
         for (int i = index; i < *jmlTugas - 1; i++) {
             daftar[i] = daftar[i + 1];
         } 
