@@ -55,37 +55,75 @@ string ambilTanggalSekarang() {
 
 
 /*
-    Orang B (Nama Lengkap - NIM):
+    Orang B (Marson Arya Bagas Prasetyo - 26051204126):
     PERHITUNGAN SKOR, STATUS TUGAS, & FITUR TAMBAH TUGAS
 */
 
 // Fungsi untuk menghitung skor urgensi berdasarkan sisa hari dan tingkat kesulitan
 int32_t hitungSkor(int32_t sisaHari, int32_t tingkatSulit) {
-    // TODO (Orang B):
-    // Hitung skor urgensi pakai round() dari <cmath>
-    // Jika sisaHari <= 0 (Hari H), pakai pembagi 0.5 atau 1 agar tidak error bagi nol!
-    // Contoh rumus: round((tingkatSulit * 10.0) / (sisaHari <= 0 ? 0.5 : sisaHari))
-    return 0;
+    double pembagi = sisaHari;
+
+    // Kalau deadline-nya hari ini atau sudah lewat, pakai 0.5 biar ga bagi nol
+    if (sisaHari <= 0) {
+        pembagi = 0.5;
+    }
+
+    double skor = (tingkatSulit * 10.0) / pembagi;
+    return round(skor);
 }
 
 // Fungsi untuk menentukan status tugas berdasarkan skor urgensi
 string tentukanStatus(int32_t skor) {
-    // TODO (Orang B):
-    // Jika skor >= 30 return "[DARURAT - KERJAKAN HARI INI!]"
-    // Jika skor >= 15 return "[PENTING - CICIL SEKARANG]"
-    // Selainnya       return "[SANTAI - MASIH AMAN]"
-    return "[BELUM DIATUR]";
+    if (skor >= 30) {
+        return "[DARURAT - KERJAKAN HARI INI!]";
+    } else if (skor >= 15) {
+        return "[PENTING - CICIL SEKARANG]";
+    } else {
+        return "[SANTAI - MASIH AMAN]";
+    }
 }
 
 // Fungsi untuk menambahkan tugas baru ke daftar
 void tambahTugas(Tugas* daftar, int* jmlTugas) {
-    // TODO (Orang B - Create):
-    // 1. Cek jika *jmlTugas >= MAX_TUGAS, tampilkan pesan penuh & return
-    // 2. Input nama tugas & mata kuliah pakai getline(cin, ...)
-    // 3. Input sisaHari (validasi tidak boleh < 0) & tingkatSulit (validasi harus 1 - 10)
-    // 4. Isi skorUrgensi = hitungSkor(...) dan tanggalCatat = ambilTanggalSekarang()
-    // 5. Tambah *jmlTugas dengan 1, lalu tampilkan pesan sukses + skor & statusnya
-    cout << "[Info] Fitur Tambah Tugas (Kavling Orang B) belum diisi." << endl;
+    cout << "\n--- TAMBAH TUGAS BARU ---" << endl;
+
+    if (*jmlTugas >= MAX_TUGAS) {
+        cout << "[!] Daftar tugas sudah penuh, tidak bisa menambah lagi." << endl;
+        return;
+    }
+
+    Tugas tugasBaru;
+
+    cout << "Nama Tugas           : ";
+    getline(cin, tugasBaru.nama);
+
+    cout << "Mata Kuliah          : ";
+    getline(cin, tugasBaru.matkul);
+
+    cout << "Sisa Hari Deadline   : ";
+    tugasBaru.sisaHari = inputAngka();
+    while (tugasBaru.sisaHari < 0) {
+        cout << "Sisa hari tidak boleh minus. Masukkan lagi: ";
+        tugasBaru.sisaHari = inputAngka();
+    }
+
+    cout << "Tingkat Sulit (1-10) : ";
+    tugasBaru.tingkatSulit = inputAngka();
+    while (tugasBaru.tingkatSulit < 1 || tugasBaru.tingkatSulit > 10) {
+        cout << "Tingkat sulit harus 1 sampai 10. Masukkan lagi: ";
+        tugasBaru.tingkatSulit = inputAngka();
+    }
+
+    tugasBaru.skorUrgensi = hitungSkor(tugasBaru.sisaHari, tugasBaru.tingkatSulit);
+    tugasBaru.tanggalCatat = ambilTanggalSekarang();
+
+    daftar[*jmlTugas] = tugasBaru;
+    *jmlTugas = *jmlTugas + 1;
+
+    cout << "\n[OK] Tugas berhasil ditambahkan!" << endl;
+    cout << "     Skor Urgensi : " << tugasBaru.skorUrgensi << endl;
+    cout << "     Status       : " << tentukanStatus(tugasBaru.skorUrgensi) << endl;
+    cout << "     Dicatat pada : " << tugasBaru.tanggalCatat << endl;
 }
 
 // batas bawah orang B
