@@ -221,7 +221,7 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
 
     // 1. Cek jika *jmlTugas == 0, tampilkan pesan kosong & return
     if (*jmlTugas == 0) {
-        cout << "[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
+        cout << "\n[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
         return;
     }
 
