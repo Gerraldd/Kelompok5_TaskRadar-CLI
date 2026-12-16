@@ -221,7 +221,7 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
 
     // 1. Cek jika *jmlTugas == 0, tampilkan pesan kosong & return
     if (*jmlTugas == 0) {
-        cout << "[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
+        cout << "\n[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
         return;
     }
 
@@ -243,16 +243,16 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
     }
 
     int index = nomor - 1;
-    char konfirmasi;
+    string konfirmasi;
     cout << "Apakah Anda yakin ingin menghapus tugas [" << daftar[index].nama << "]? (y/n): "; 
-    cin >> konfirmasi;
-    while (konfirmasi != 'y' && konfirmasi != 'Y' && konfirmasi != 'n' && konfirmasi != 'N') {
+    getline(cin, konfirmasi);
+    while (konfirmasi != "y" && konfirmasi != "Y" && konfirmasi != "n" && konfirmasi != "N") {
         cout << "Input tidak valid. Masukkan 'y' untuk ya atau 'n' untuk tidak: ";
-        cin >> konfirmasi;
+        getline(cin, konfirmasi);
     }
 
     // 4. Jika 'y', geser elemen array ke kiri mulai dari idx hingga *jmlTugas - 2, lalu (*jmlTugas)--
-    if (konfirmasi == 'y' || konfirmasi == 'Y') {
+    if (konfirmasi == "y" || konfirmasi == "Y") {
         for (int i = index; i < *jmlTugas - 1; i++) {
             daftar[i] = daftar[i + 1];
         } 
