@@ -334,7 +334,7 @@ int main() {
         cout << "5. Cetak Jadwal Prioritas ke File (jadwal_prioritas.txt)" << "\n";
         cout << "0. Simpan Data & Keluar" << "\n";
         cout << "Pilih opsi: ";
-        cin >> pilihan;
+        pilihan = inputAngka();
 
         switch (pilihan) {
             case 1:
