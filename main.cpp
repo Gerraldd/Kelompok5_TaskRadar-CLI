@@ -36,7 +36,7 @@ int32_t inputAngka() {
     while (!(cin >> angka)) {
         cin.clear();
         while (cin.get( ) != '\n');
-        cout << "Input tidak valid. Silakan masukkan angka:";
+        cout << "Input tidak valid. Silakan masukkan angka: ";
     }
     while (cin.get() != '\n');
     return angka;
@@ -163,29 +163,104 @@ void lihatTugasPrioritas(Tugas* daftar, int jmlTugas) {
 
 
 /*
-    Orang D (Nama Lengkap - NIM):
+    Orang D (Matthew Fernandes Hia - 26051204150):
     EDIT TUGAS & HAPUS TUGAS (UPDATE & DELETE)
 */
 
 // Fungsi untuk mengedit tugas yang sudah ada
 void editTugas(Tugas* daftar, int jmlTugas) {
-    // TODO (Orang D - Update + Pointer):
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
+    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return 
+    if (jmlTugas == 0) {
+        cout << "[!] Daftar tugas kosong, tidak ada yang bisa diedit." << "\n";
+        return;
+    }
     // 2. Tampilkan daftar singkat tugas (nomor 1..jmlTugas) & minta user pilih nomor
+    cout << "\n--- EDIT TUGAS ---" << "\n";
+    for (int i = 0; i < jmlTugas; i++) {
+        cout << (i + 1) << ". " << daftar[i].nama
+        << " (Deadline: " << daftar[i].sisaHari << " hari | Sulit: " << daftar[i].tingkatSulit << "/10 | Skor: " 
+        << daftar[i].skorUrgensi << ")" << "\n";
+    }
+    int nomor; 
+    cout << "Pilih nomor tugas yang ingin diedit (1-" << jmlTugas << "): ";
+    nomor = inputAngka();
+
     // 3. Validasi nomor (1..jmlTugas), lalu buat pointer: Tugas* t = &daftar[nomor - 1];
+    while (nomor < 1 || nomor > jmlTugas) {
+        cout << "Nomor tidak valid. Masukkan lagi (1-" << jmlTugas << "): ";
+        nomor = inputAngka();
+    }
+
+    Tugas* t = &daftar[nomor - 1];
+
     // 4. Minta input sisaHari baru (>= 0) & tingkatSulit baru (1..10)
+    int sisaHariBaru;
+    int tingkatSulitBaru;
+
+    do {
+        cout << "Masukkan sisa hari deadline baru: ";
+        sisaHariBaru = inputAngka();
+    } while (sisaHariBaru < 0);
+
+    do {
+        cout << "Masukkan tingkat kesulitan baru: ";
+        tingkatSulitBaru = inputAngka();
+    } while (tingkatSulitBaru < 1 || tingkatSulitBaru > 10);
+
     // 5. Update t->sisaHari, t->tingkatSulit, dan hitung ulang t->skorUrgensi = hitungSkor(...)
-    cout << "[Info] Fitur Edit Tugas (Kavling Orang D) belum diisi." << endl;
+    t->sisaHari = sisaHariBaru;
+    t->tingkatSulit = tingkatSulitBaru;
+    t->skorUrgensi = hitungSkor(t->sisaHari, t->tingkatSulit);
+
+    cout << "[Info] Tugas " << t->nama << " berhasil diedit" << "\n";
 }
 
 // Fungsi untuk menghapus tugas yang sudah selesai
 void hapusTugas(Tugas* daftar, int* jmlTugas) {
     // TODO (Orang D - Delete):
+
     // 1. Cek jika *jmlTugas == 0, tampilkan pesan kosong & return
+    if (*jmlTugas == 0) {
+        cout << "[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
+        return;
+    }
+
     // 2. Tampilkan daftar singkat tugas & minta user pilih nomor tugas yang selesai
+    cout << "\n--- HAPUS TUGAS ---" << "\n";
+    for (int i = 0; i < *jmlTugas; i++) {
+        cout << (i + 1) << ". " << daftar[i].nama
+        << " (Deadline: " << daftar[i].sisaHari << " hari | Sulit: " << daftar[i].tingkatSulit << "/10 | Skor: " 
+        << daftar[i].skorUrgensi << ")" << "\n";
+    }
+    int nomor; 
+    cout << "Pilih nomor tugas yang ingin ditandai selesai (hapus) (1-" << *jmlTugas << "): ";
+    nomor = inputAngka();
+
     // 3. Validasi nomor & minta konfirmasi (y/n)
+    while (nomor < 1 || nomor > *jmlTugas) {
+        cout << "Nomor tugas yang terpilih tidak ada. Masukkan lagi (1-" << *jmlTugas << "): ";
+        nomor = inputAngka(); 
+    }
+
+    int index = nomor - 1;
+    char konfirmasi;
+    cout << "Apakah Anda yakin ingin menghapus tugas [" << daftar[index].nama << "]? (y/n): "; 
+    cin >> konfirmasi;
+    while (konfirmasi != 'y' && konfirmasi != 'Y' && konfirmasi != 'n' && konfirmasi != 'N') {
+        cout << "Input tidak valid. Masukkan 'y' untuk ya atau 'n' untuk tidak: ";
+        cin >> konfirmasi;
+    }
+
     // 4. Jika 'y', geser elemen array ke kiri mulai dari idx hingga *jmlTugas - 2, lalu (*jmlTugas)--
-    cout << "[Info] Fitur Hapus Tugas (Kavling Orang D) belum diisi." << endl;
+    if (konfirmasi == 'y' || konfirmasi == 'Y') {
+        for (int i = index; i < *jmlTugas - 1; i++) {
+            daftar[i] = daftar[i + 1];
+        } 
+        (*jmlTugas)--;
+        cout << "[Info] Tugas berhasil dihapus." << "\n";
+    } else {
+        cout << "[Info] Penghapusan tugas dibatalkan." << "\n";
+    } 
 }
 
 // batas bawah orang D
@@ -203,7 +278,7 @@ void simpanData(Tugas* daftar, int jmlTugas) {
     // 2. Baris pertama: tulis jmlTugas lalu endl
     // 3. Loop 0..jmlTugas-1: tulis dengan pemisah '|' ->
     //    nama|matkul|sisaHari|tingkatSulit|skorUrgensi|tanggalCatat
-    cout << "[Info] Fitur Simpan Data (Kavling Orang E) belum diisi." << endl;
+    cout << "[Info] Fitur Simpan Data (Kavling Orang E) belum diisi." << endl; 
 }
 
 // Fungsi untuk memuat daftar tugas dari file "data_tugas.txt"
