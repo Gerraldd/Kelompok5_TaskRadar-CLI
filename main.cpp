@@ -419,16 +419,16 @@ void muatData(Tugas* daftar, int* jumlahTugas) {
 
 
 // ============================================================
-// BAGIAN 6 - Simpan jadwal ke file teks
+// BAGIAN 6 - Cetak jadwal ke file teks
 // Penyusun: Bastio Septoaji (26051204124)
 // ============================================================
 
-// Fungsi untuk menyimpan jadwal prioritas ke file jadwal_prioritas.txt
-void simpanJadwal(Tugas* daftar, int jumlahTugas) {
+// Fungsi untuk mencetak jadwal prioritas ke file jadwal_prioritas.txt
+void cetakJadwal(Tugas* daftar, int jumlahTugas) {
     cout << "\n--- SIMPAN JADWAL PRIORITAS ---" << endl;
 
     if (jumlahTugas == 0) {
-        cout << "[!] Daftar tugas kosong, tidak ada jadwal yang bisa disimpan." << endl;
+        cout << "[!] Daftar tugas kosong, tidak ada jadwal yang bisa dicetak." << endl;
         return;
     }
 
@@ -437,7 +437,7 @@ void simpanJadwal(Tugas* daftar, int jumlahTugas) {
 
     ofstream file("jadwal_prioritas.txt");
     if (!file.is_open()) {
-        cout << "[!] Gagal membuat jadwal_prioritas.txt." << endl;
+        cout << "[!] Gagal mencetak jadwal_prioritas.txt." << endl;
         return;
     }
 
@@ -454,7 +454,7 @@ void simpanJadwal(Tugas* daftar, int jumlahTugas) {
     file << "Saran: kerjakan \"" << daftar[0].nama << "\" lebih dulu." << endl;
 
     file.close();
-    cout << "[OK] Jadwal berhasil disimpan ke jadwal_prioritas.txt." << endl;
+    cout << "[OK] Jadwal berhasil dicetak ke jadwal_prioritas.txt." << endl;
 }
 
 
@@ -473,7 +473,7 @@ void tampilkanMenu() {
     cout << " 2. Lihat Tugas (Urut Prioritas)" << endl;
     cout << " 3. Perbarui Tugas" << endl;
     cout << " 4. Hapus Tugas (Tandai Selesai)" << endl;
-    cout << " 5. Simpan Jadwal ke File Teks" << endl;
+    cout << " 5. Cetak Jadwal ke File Teks" << endl;
     cout << " 0. Simpan Data & Keluar" << endl;
     cout << "----------------------------------------" << endl;
     cout << "Pilih menu [0-5] : ";
@@ -505,7 +505,7 @@ int main() {
                 hapusTugas(daftarTugas, &jumlahTugas);
                 break;
             case 5:
-                simpanJadwal(daftarTugas, jumlahTugas);
+                cetakJadwal(daftarTugas, jumlahTugas);
                 break;
             case 0:
                 simpanData(daftarTugas, jumlahTugas);
