@@ -1,6 +1,8 @@
 # TaskRadar
 
-TaskRadar adalah aplikasi CLI berbasis C++ untuk membantu mahasiswa mencatat, mengelola, dan memprioritaskan tugas kuliah. Tugas dihitung skor urgensinya dari sisa hari deadline dan tingkat kesulitan, lalu diurutkan otomatis dari yang paling mendesak.
+## Keterangan Project
+
+Aplikasi TaskRadar berbasis CLI C++ untuk membantu mahasiswa mengelola dan memprioritaskan tugas kuliah. Program dapat mencatat daftar tugas beserta deadline dan tingkat kesulitannya, menghitung skor urgensi dan mengurutkan prioritas tugas otomatis, memperbarui atau menghapus tugas, serta menyimpan jadwal ke dalam file teks.
 
 Project ini dibuat untuk memenuhi UAS mata kuliah Pemrograman Dasar.
 
@@ -21,14 +23,9 @@ Status tugas:
 - `PENTING` kalau skor >= 15
 - `SANTAI` kalau skor di bawah 15
 
-## Materi yang Dipakai
+## Materi Implementasi
 
-- Perulangan dan kondisional: alur menu, validasi input, dan penentuan status
-- Fungsi: modularisasi operasi CRUD dan perhitungan skor
-- Array dan struct: menampung data tugas
-- Pointer: mengubah data tugas langsung di array
-- Rekursif: mengurutkan prioritas tugas (bubble sort rekursif)
-- File: simpan/muat data dan ekspor jadwal
+Perulangan dan kondisional digunakan untuk menjalankan alur menu utama, memvalidasi input pengguna, menentukan status tingkat urgensi tugas, serta mendukung proses save dan load file. Fungsi digunakan untuk memodularisasi operasi CRUD (Create, Read, Update, Delete) dan perhitungan skor prioritas, sementara File digunakan untuk menyimpan data tugas secara permanen serta mengekspor jadwal prioritas. Array dimanfaatkan untuk menampung dan memanipulasi data tugas sementara selama program berjalan, yang dipadukan dengan struct sebagai template struktur data tugas, pointer untuk mengakses dan memperbarui data secara langsung di memori, serta rekursif untuk mengurutkan daftar tugas secara otomatis berdasarkan skor urgensi tertinggi.
 
 ## Struktur File
 
