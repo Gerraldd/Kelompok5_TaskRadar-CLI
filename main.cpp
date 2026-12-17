@@ -294,22 +294,47 @@ void muatData(Tugas* daftar, int* jmlTugas) {
 
 
 /*
-    Orang F (Nama Lengkap - NIM):
+    Orang F (Bastio Septoaji - 26051204124):
     EKSPOR JADWAL KE FILE (.txt)
 */
 
 // Fungsi untuk mencetak jadwal tugas ke file "jadwal_prioritas.txt"
 void cetakJadwal(Tugas* daftar, int jmlTugas) {
-    // TODO (Orang F - Export):
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
-    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
-    // 3. Buka "jadwal_prioritas.txt" pakai ofstream
-    // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
-    // 5. Loop daftar tugas, tulis ke file lengkap dengan tentukanStatus(daftar[i].skorUrgensi)
-    // 6. Tutup file & beritahu user file berhasil dibuat!
-    cout << "[Info] Fitur Cetak Jadwal (Kavling Orang F) belum diisi." << endl;
-}
+    cout << "\n--- CETAK JADWAL PRIORITAS ---" << endl;
 
+    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
+    if (jmlTugas == 0) {
+        cout << "[!] Daftar tugas kosong, tidak ada jadwal yang bisa dicetak." << endl;
+        return;
+    }
+
+    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
+    urutkanPrioritasRekursif(daftar, jmlTugas);
+
+    // 3. Buka "jadwal_prioritas.txt" pakai ofstream
+    ofstream file("jadwal_prioritas.txt");
+    if (!file.is_open()) {
+        cout << "[!] Gagal membuat file \"jadwal_prioritas.txt\"." << endl;
+        return;
+    }
+
+    // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
+    file << "=== JADWAL PRIORITAS TUGAS (Dicetak: " << ambilTanggalSekarang() << ") ===" << endl;
+
+    // 5. Loop daftar tugas, tulis ke file lengkap dengan tentukanStatus(daftar[i].skorUrgensi)
+    for (int i = 0; i < jmlTugas; i++) {
+        file << (i + 1) << ". "
+             << tentukanStatus(daftar[i].skorUrgensi) << " "
+             << daftar[i].nama << " (" << daftar[i].matkul << ") - "
+             << "Deadline: " << daftar[i].sisaHari << " hari | "
+             << "Sulit: " << daftar[i].tingkatSulit << "/10 | "
+             << "Skor: " << daftar[i].skorUrgensi << endl;
+    }
+
+    // 6. Tutup file & beritahu user file berhasil dibuat!
+    file.close();
+    cout << "[OK] Jadwal berhasil diekspor ke file \"jadwal_prioritas.txt\"!" << endl;
+}
 // batas bawah orang F
 
 
