@@ -370,16 +370,38 @@ void cetakJadwal(Tugas* daftar, int jmlTugas) {
 
     // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
     file << "=== JADWAL PRIORITAS TUGAS (Dicetak: " << ambilTanggalSekarang() << ") ===" << endl;
+    file << endl;
 
-    // 5. Loop daftar tugas, tulis ke file lengkap dengan tentukanStatus(daftar[i].skorUrgensi)
+    // Header tabel (menggunakan fungsi kolom() milik Orang C)
+    file << kolom("No", 2)       << " | "
+         << kolom("Tugas", 21)   << " | "
+         << kolom("Matkul", 17)  << " | "
+         << kolom("Deadline", 8) << " | "
+         << kolom("Sulit", 5)    << " | "
+         << kolom("Skor", 4)     << " | "
+         << "Status" << endl;
+
+    file << string(105, '-') << endl;
+
+    // 5. Loop daftar tugas, tulis ke file dalam format tabel yang sama dengan Orang C
     for (int i = 0; i < jmlTugas; i++) {
-        file << (i + 1) << ". "
-             << tentukanStatus(daftar[i].skorUrgensi) << " "
-             << daftar[i].nama << " (" << daftar[i].matkul << ") - "
-             << "Deadline: " << daftar[i].sisaHari << " hari | "
-             << "Sulit: " << daftar[i].tingkatSulit << "/10 | "
-             << "Skor: " << daftar[i].skorUrgensi << endl;
+        string deadline = to_string(daftar[i].sisaHari) + " hari";
+        string sulit    = to_string(daftar[i].tingkatSulit) + "/10";
+
+        file << kolom(to_string(i + 1), 2)                 << " | "
+             << kolom(daftar[i].nama, 21)                  << " | "
+             << kolom(daftar[i].matkul, 17)                << " | "
+             << kolom(deadline, 8)                         << " | "
+             << kolom(sulit, 5)                            << " | "
+             << kolom(to_string(daftar[i].skorUrgensi), 4) << " | "
+             << tentukanStatus(daftar[i].skorUrgensi) << endl;
     }
+
+    file << string(105, '-') << endl;
+
+    // Rekomendasi utama sama seperti lihatTugasPrioritas milik Orang C
+    file << "Rekomendasi TaskRadar: Segera selesaikan \"" << daftar[0].nama
+         << "\" terlebih dahulu!" << endl;
 
     // 6. Tutup file & beritahu user file berhasil dibuat!
     file.close();
