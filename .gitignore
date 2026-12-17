@@ -16,3 +16,6 @@ jadwal_prioritas.txt
 # Agar file kompilasi main dan folder build/ tidakm asuk ke GitHub
 main
 build/
+
+# Agar file hasil kompilasi tempCodeRunnerFile.cpp tidak masuk ke GitHub
+tempCodeRunnerFile.cpp
