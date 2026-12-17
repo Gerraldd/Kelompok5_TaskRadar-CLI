@@ -317,7 +317,7 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
 
 
 /*
-    Orang E (Nama Lengkap - NIM):
+    Orang E (Paksi Dimas Priambodo - 26051204032):
     SIMPAN DATA KE FILE & BACA DATA DARI FILE (<fstream>)
 */
 
@@ -325,18 +325,60 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
 void simpanData(Tugas* daftar, int jmlTugas) {
     // TODO (Orang E - Save):
     // 1. Buka file "data_tugas.txt" pakai ofstream
+    ofstream file("data_tugas.txt");
+
     // 2. Baris pertama: tulis jmlTugas lalu endl
+    file << jmlTugas << endl;
+
     // 3. Loop 0..jmlTugas-1: tulis dengan pemisah '|' ->
+
     //    nama|matkul|sisaHari|tingkatSulit|skorUrgensi|tanggalCatat
-    cout << "[Info] Fitur Simpan Data (Kavling Orang E) belum diisi." << endl; 
+    for (int i = 0; i < jmlTugas; i++) {
+        file << daftar[i].nama << "|" 
+             << daftar[i].matkul << "|"
+             << daftar[i].sisaHari << "|"
+             << daftar[i].tingkatSulit << "|"
+             << daftar[i].skorUrgensi << "|"
+             << daftar[i].tanggalCatat << endl;
+    }
+    cout << "[Info] Data berhasil disimpan ke file 'data_tugas.txt'." << endl;
+    file.close();
 }
 
 // Fungsi untuk memuat daftar tugas dari file "data_tugas.txt"
 void muatData(Tugas* daftar, int* jmlTugas) {
     // TODO (Orang E - Load):
+
     // 1. Buka file "data_tugas.txt" pakai ifstream (jika gagal/belum ada, langsung return)
+    ifstream file("data_tugas.txt");
+    if (!file.is_open()) {
+        return;
+    }
+    
     // 2. Baca baris pertama untuk jumlah data (pakai getline & stoi), pastikan <= MAX_TUGAS
+    string baris;
+    getline(file, baris);
+    *jmlTugas = stoi(baris);
+
     // 3. Loop sebanyak jumlah data: baca tiap kolom pakai getline(file, temp, '|') dan stoi(),
+    for (int i = 0; i < *jmlTugas; i++) {
+        getline(file, daftar[i].nama, '|');
+        getline(file, daftar[i].matkul, '|');
+
+        string temp;
+        getline(file, temp, '|');
+        daftar[i].sisaHari = stoi(temp);
+
+        getline(file, temp, '|');
+        daftar[i].tingkatSulit = stoi(temp);
+
+        getline(file, temp, '|');
+        daftar[i].skorUrgensi = stoi(temp);
+
+        getline(file, daftar[i].tanggalCatat);
+    }
+    file.close();
+
     //    kecuali kolom terakhir (tanggalCatat) pakai getline(file, daftar[i].tanggalCatat) tanpa '|'
 }
 
