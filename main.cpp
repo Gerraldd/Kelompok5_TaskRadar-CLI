@@ -344,22 +344,69 @@ void muatData(Tugas* daftar, int* jmlTugas) {
 
 
 /*
-    Orang F (Nama Lengkap - NIM):
+    Orang F (Bastio Septoaji - 26051204124):
     EKSPOR JADWAL KE FILE (.txt)
 */
 
 // Fungsi untuk mencetak jadwal tugas ke file "jadwal_prioritas.txt"
 void cetakJadwal(Tugas* daftar, int jmlTugas) {
-    // TODO (Orang F - Export):
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
-    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
-    // 3. Buka "jadwal_prioritas.txt" pakai ofstream
-    // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
-    // 5. Loop daftar tugas, tulis ke file lengkap dengan tentukanStatus(daftar[i].skorUrgensi)
-    // 6. Tutup file & beritahu user file berhasil dibuat!
-    cout << "[Info] Fitur Cetak Jadwal (Kavling Orang F) belum diisi." << endl;
-}
+    cout << "\n--- CETAK JADWAL PRIORITAS ---" << endl;
 
+    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
+    if (jmlTugas == 0) {
+        cout << "[!] Daftar tugas kosong, tidak ada jadwal yang bisa dicetak." << endl;
+        return;
+    }
+
+    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
+    urutkanPrioritasRekursif(daftar, jmlTugas);
+
+    // 3. Buka "jadwal_prioritas.txt" pakai ofstream
+    ofstream file("jadwal_prioritas.txt");
+    if (!file.is_open()) {
+        cout << "[!] Gagal membuat file \"jadwal_prioritas.txt\"." << endl;
+        return;
+    }
+
+    // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
+    file << "=== JADWAL PRIORITAS TUGAS (Dicetak: " << ambilTanggalSekarang() << ") ===" << endl;
+    file << endl;
+
+    // Header tabel (menggunakan fungsi kolom() milik Orang C)
+    file << kolom("No", 2)       << " | "
+         << kolom("Tugas", 21)   << " | "
+         << kolom("Matkul", 17)  << " | "
+         << kolom("Deadline", 8) << " | "
+         << kolom("Sulit", 5)    << " | "
+         << kolom("Skor", 4)     << " | "
+         << "Status" << endl;
+
+    file << string(105, '-') << endl;
+
+    // 5. Loop daftar tugas, tulis ke file dalam format tabel yang sama dengan Orang C
+    for (int i = 0; i < jmlTugas; i++) {
+        string deadline = to_string(daftar[i].sisaHari) + " hari";
+        string sulit    = to_string(daftar[i].tingkatSulit) + "/10";
+
+        file << kolom(to_string(i + 1), 2)                 << " | "
+             << kolom(daftar[i].nama, 21)                  << " | "
+             << kolom(daftar[i].matkul, 17)                << " | "
+             << kolom(deadline, 8)                         << " | "
+             << kolom(sulit, 5)                            << " | "
+             << kolom(to_string(daftar[i].skorUrgensi), 4) << " | "
+             << tentukanStatus(daftar[i].skorUrgensi) << endl;
+    }
+
+    file << string(105, '-') << endl;
+
+    // Rekomendasi utama sama seperti lihatTugasPrioritas milik Orang C
+    file << "Rekomendasi TaskRadar: Segera selesaikan \"" << daftar[0].nama
+         << "\" terlebih dahulu!" << endl;
+
+    // 6. Tutup file & beritahu user file berhasil dibuat!
+    file.close();
+    cout << "[OK] Jadwal berhasil diekspor ke file \"jadwal_prioritas.txt\"!" << endl;
+}
 // batas bawah orang F
 
 
