@@ -12,7 +12,7 @@ using namespace std;
 */
 
 /*
-    Orang A (Gerrawr):
+    (Muhammad Geral Herpavy - 26051204152):
     KONSTANTA, STRUCT & FUNGSI BANTU
     (Jangan diubah tanpa diskusi tim)
 */
@@ -51,11 +51,11 @@ string ambilTanggalSekarang() {
     return string(buf);
 }
 
-// batas bawah orang A
+// batas bawah muhammad geral herpavy
 
 
 /*
-    Orang B (Marson Arya Bagas Prasetyo - 26051204126):
+    (Marson Arya Bagas Prasetyo - 26051204126):
     PERHITUNGAN SKOR, STATUS TUGAS, & FITUR TAMBAH TUGAS
 */
 
@@ -126,12 +126,12 @@ void tambahTugas(Tugas* daftar, int* jmlTugas) {
     cout << "     Dicatat pada : " << tugasBaru.tanggalCatat << endl;
 }
 
-// batas bawah orang B
+// batas bawah marson arya bagas prasetyo
 
 
 /*
-    Orang C (Achmad Rehan Wijaya Putra - 26051204016):
-   REKURSIF SORTING & LIHAT TUGAS BERDASARKAN PRIORITAS
+    (Achmad Rehan Wijaya Putra - 26051204016):
+   REKURSIF & ITERATIF SORTING & LIHAT TUGAS BERDASARKAN PRIORITAS
 */
 
 // Fungsi bantu: menambahkan spasi di belakang teks sampai sepanjang "lebar"
@@ -167,16 +167,16 @@ void urutkanPrioritasRekursif(Tugas* daftar, int n) {
 
 // Fungsi untuk menampilkan daftar tugas yang sudah diurutkan berdasarkan prioritas
 void lihatTugasPrioritas(Tugas* daftar, int jmlTugas) {
-    // 1. Cek jika daftar kosong
+    // Cek jika daftar kosong
     if (jmlTugas == 0) {
         cout << "\n[!] Daftar tugas masih kosong." << endl;
         return;
     }
 
-    // 2. Urutkan berdasarkan skor urgensi (terbesar -> terkecil)
+    // Urutkan berdasarkan skor urgensi (terbesar -> terkecil)
     urutkanPrioritasRekursif(daftar, jmlTugas);
 
-    // 3. Tampilkan tabel
+    // Tampilkan tabel
     cout << "\n--- URUTAN PRIORITAS TUGAS (TERDARURAT -> SANTAI) ---" << endl;
 
     cout << kolom("No", 2)       << " | "
@@ -204,27 +204,27 @@ void lihatTugasPrioritas(Tugas* daftar, int jmlTugas) {
 
     cout << string(105, '-') << endl;
 
-    // 4. Rekomendasi utama: tugas urutan pertama
+    // Rekomendasi utama: tugas urutan pertama
     cout << "Rekomendasi TaskRadar: Segera selesaikan \"" << daftar[0].nama
          << "\" terlebih dahulu!" << endl;
 }
 
-// batas bawah orang C
+// batas bawah achmad rehan wijaya putra
 
 
 /*
-    Orang D (Matthew Fernandes Hia - 26051204150):
+    (Matthew Fernandes Hia - 26051204150):
     EDIT TUGAS & HAPUS TUGAS (UPDATE & DELETE)
 */
 
 // Fungsi untuk mengedit tugas yang sudah ada
 void editTugas(Tugas* daftar, int jmlTugas) {
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return 
+    // Cek jika jmlTugas == 0, tampilkan pesan kosong & return 
     if (jmlTugas == 0) {
         cout << "[!] Daftar tugas kosong, tidak ada yang bisa diedit." << "\n";
         return;
     }
-    // 2. Tampilkan daftar singkat tugas (nomor 1..jmlTugas) & minta user pilih nomor
+    // Tampilkan daftar singkat tugas (nomor 1..jmlTugas) & minta user pilih nomor
     cout << "\n--- EDIT TUGAS ---" << "\n";
     for (int i = 0; i < jmlTugas; i++) {
         cout << (i + 1) << ". " << daftar[i].nama
@@ -235,7 +235,7 @@ void editTugas(Tugas* daftar, int jmlTugas) {
     cout << "Pilih nomor tugas yang ingin diedit (1-" << jmlTugas << "): ";
     nomor = inputAngka();
 
-    // 3. Validasi nomor (1..jmlTugas), lalu buat pointer: Tugas* t = &daftar[nomor - 1];
+    // Validasi nomor (1..jmlTugas), lalu buat pointer: Tugas* t = &daftar[nomor - 1];
     while (nomor < 1 || nomor > jmlTugas) {
         cout << "Nomor tidak valid. Masukkan lagi (1-" << jmlTugas << "): ";
         nomor = inputAngka();
@@ -243,7 +243,7 @@ void editTugas(Tugas* daftar, int jmlTugas) {
 
     Tugas* t = &daftar[nomor - 1];
 
-    // 4. Minta input sisaHari baru (>= 0) & tingkatSulit baru (1..10)
+    // Minta input sisaHari baru (>= 0) & tingkatSulit baru (1..10)
     int sisaHariBaru;
     int tingkatSulitBaru;
 
@@ -257,7 +257,7 @@ void editTugas(Tugas* daftar, int jmlTugas) {
         tingkatSulitBaru = inputAngka();
     } while (tingkatSulitBaru < 1 || tingkatSulitBaru > 10);
 
-    // 5. Update t->sisaHari, t->tingkatSulit, dan hitung ulang t->skorUrgensi = hitungSkor(...)
+    // Update t->sisaHari, t->tingkatSulit, dan hitung ulang t->skorUrgensi = hitungSkor(...)
     t->sisaHari = sisaHariBaru;
     t->tingkatSulit = tingkatSulitBaru;
     t->skorUrgensi = hitungSkor(t->sisaHari, t->tingkatSulit);
@@ -267,15 +267,13 @@ void editTugas(Tugas* daftar, int jmlTugas) {
 
 // Fungsi untuk menghapus tugas yang sudah selesai
 void hapusTugas(Tugas* daftar, int* jmlTugas) {
-    // TODO (Orang D - Delete):
-
-    // 1. Cek jika *jmlTugas == 0, tampilkan pesan kosong & return
+    // Cek jika *jmlTugas == 0, tampilkan pesan kosong & return
     if (*jmlTugas == 0) {
         cout << "\n[!] Daftar tugas kosong, tidak ada yang bisa dihapus." << "\n";
         return;
     }
 
-    // 2. Tampilkan daftar singkat tugas & minta user pilih nomor tugas yang selesai
+    // Tampilkan daftar singkat tugas & minta user pilih nomor tugas yang selesai
     cout << "\n--- HAPUS TUGAS ---" << "\n";
     for (int i = 0; i < *jmlTugas; i++) {
         cout << (i + 1) << ". " << daftar[i].nama
@@ -286,7 +284,7 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
     cout << "Pilih nomor tugas yang ingin ditandai selesai (hapus) (1-" << *jmlTugas << "): ";
     nomor = inputAngka();
 
-    // 3. Validasi nomor & minta konfirmasi (y/n)
+    // Validasi nomor & minta konfirmasi (y/n)
     while (nomor < 1 || nomor > *jmlTugas) {
         cout << "Nomor tugas yang terpilih tidak ada. Masukkan lagi (1-" << *jmlTugas << "): ";
         nomor = inputAngka(); 
@@ -301,7 +299,7 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
         getline(cin, konfirmasi);
     }
 
-    // 4. Jika 'y', geser elemen array ke kiri mulai dari idx hingga *jmlTugas - 2, lalu (*jmlTugas)--
+    // Jika 'y', geser elemen array ke kiri mulai dari idx hingga *jmlTugas - 2, lalu (*jmlTugas)--
     if (konfirmasi == "y" || konfirmasi == "Y") {
         for (int i = index; i < *jmlTugas - 1; i++) {
             daftar[i] = daftar[i + 1];
@@ -313,26 +311,25 @@ void hapusTugas(Tugas* daftar, int* jmlTugas) {
     } 
 }
 
-// batas bawah orang D
+// batas bawah matthew fernandes hia
 
 
 /*
-    Orang E (Paksi Dimas Priambodo - 26051204032):
+    (Paksi Dimas Priambodo - 26051204032):
     SIMPAN DATA KE FILE & BACA DATA DARI FILE (<fstream>)
 */
 
 // Fungsi untuk menyimpan daftar tugas ke file "data_tugas.txt"
 void simpanData(Tugas* daftar, int jmlTugas) {
-    // TODO (Orang E - Save):
-    // 1. Buka file "data_tugas.txt" pakai ofstream
+    // Buka file "data_tugas.txt" pakai ofstream
     ofstream file("data_tugas.txt");
 
-    // 2. Baris pertama: tulis jmlTugas lalu endl
+    // Baris pertama: tulis jmlTugas lalu endl
     file << jmlTugas << endl;
 
-    // 3. Loop 0..jmlTugas-1: tulis dengan pemisah '|' ->
+    // Loop 0..jmlTugas-1: tulis dengan pemisah '|' ->
 
-    //    nama|matkul|sisaHari|tingkatSulit|skorUrgensi|tanggalCatat
+    // nama|matkul|sisaHari|tingkatSulit|skorUrgensi|tanggalCatat
     for (int i = 0; i < jmlTugas; i++) {
         file << daftar[i].nama << "|" 
              << daftar[i].matkul << "|"
@@ -341,26 +338,25 @@ void simpanData(Tugas* daftar, int jmlTugas) {
              << daftar[i].skorUrgensi << "|"
              << daftar[i].tanggalCatat << endl;
     }
-    cout << "[Info] Data berhasil disimpan ke file 'data_tugas.txt'." << endl;
+
     file.close();
+    cout << "[Info] Data berhasil disimpan ke file 'data_tugas.txt'." << endl;
 }
 
 // Fungsi untuk memuat daftar tugas dari file "data_tugas.txt"
 void muatData(Tugas* daftar, int* jmlTugas) {
-    // TODO (Orang E - Load):
-
-    // 1. Buka file "data_tugas.txt" pakai ifstream (jika gagal/belum ada, langsung return)
+    // Buka file "data_tugas.txt" pakai ifstream (jika gagal/belum ada, langsung return)
     ifstream file("data_tugas.txt");
     if (!file.is_open()) {
         return;
     }
     
-    // 2. Baca baris pertama untuk jumlah data (pakai getline & stoi), pastikan <= MAX_TUGAS
+    // Baca baris pertama untuk jumlah data (pakai getline & stoi), pastikan <= MAX_TUGAS
     string baris;
     getline(file, baris);
     *jmlTugas = stoi(baris);
 
-    // 3. Loop sebanyak jumlah data: baca tiap kolom pakai getline(file, temp, '|') dan stoi(),
+    // Loop sebanyak jumlah data: baca tiap kolom pakai getline(file, temp, '|') dan stoi(),
     for (int i = 0; i < *jmlTugas; i++) {
         getline(file, daftar[i].nama, '|');
         getline(file, daftar[i].matkul, '|');
@@ -378,15 +374,13 @@ void muatData(Tugas* daftar, int* jmlTugas) {
         getline(file, daftar[i].tanggalCatat);
     }
     file.close();
-
-    //    kecuali kolom terakhir (tanggalCatat) pakai getline(file, daftar[i].tanggalCatat) tanpa '|'
 }
 
-// batas bawah orang E
+// batas bawah paksi dimas priambodo
 
 
 /*
-    Orang F (Bastio Septoaji - 26051204124):
+    (Bastio Septoaji - 26051204124):
     EKSPOR JADWAL KE FILE (.txt)
 */
 
@@ -394,23 +388,23 @@ void muatData(Tugas* daftar, int* jmlTugas) {
 void cetakJadwal(Tugas* daftar, int jmlTugas) {
     cout << "\n--- CETAK JADWAL PRIORITAS ---" << endl;
 
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan kosong & return
+    // Cek jika jmlTugas == 0, tampilkan pesan kosong & return
     if (jmlTugas == 0) {
         cout << "[!] Daftar tugas kosong, tidak ada jadwal yang bisa dicetak." << endl;
         return;
     }
 
-    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
+    // Panggil urutkanPrioritasRekursif(daftar, jmlTugas) agar isi file rapi terurut
     urutkanPrioritasRekursif(daftar, jmlTugas);
 
-    // 3. Buka "jadwal_prioritas.txt" pakai ofstream
+    // Buka "jadwal_prioritas.txt" pakai ofstream
     ofstream file("jadwal_prioritas.txt");
     if (!file.is_open()) {
         cout << "[!] Gagal membuat file \"jadwal_prioritas.txt\"." << endl;
         return;
     }
 
-    // 4. Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
+    // Tulis judul & tanggal cetak pakai ambilTanggalSekarang()
     file << "=== JADWAL PRIORITAS TUGAS (Dicetak: " << ambilTanggalSekarang() << ") ===" << endl;
     file << endl;
 
@@ -425,7 +419,7 @@ void cetakJadwal(Tugas* daftar, int jmlTugas) {
 
     file << string(105, '-') << endl;
 
-    // 5. Loop daftar tugas, tulis ke file dalam format tabel yang sama dengan Orang C
+    // Loop daftar tugas, tulis ke file dalam format tabel yang sama dengan Orang C
     for (int i = 0; i < jmlTugas; i++) {
         string deadline = to_string(daftar[i].sisaHari) + " hari";
         string sulit    = to_string(daftar[i].tingkatSulit) + "/10";
@@ -449,11 +443,11 @@ void cetakJadwal(Tugas* daftar, int jmlTugas) {
     file.close();
     cout << "[OK] Jadwal berhasil diekspor ke file \"jadwal_prioritas.txt\"!" << endl;
 }
-// batas bawah orang F
+// batas bawah bastio septoaji
 
 
 /* 
-    Orang A (Gerrawr):
+    (Muhammad Geral Herpavy - 26051204152):
     MENU UTAMA & PROGRAM UTAMA
 */
 
