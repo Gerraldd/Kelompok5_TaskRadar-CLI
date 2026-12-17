@@ -130,33 +130,83 @@ void tambahTugas(Tugas* daftar, int* jmlTugas) {
 
 
 /*
-    Orang C (Nama Lengkap - NIM):
+    Orang C (Achmad Rehan Wijaya Putra - 26051204016):
    REKURSIF SORTING & LIHAT TUGAS BERDASARKAN PRIORITAS
 */
 
+// Fungsi bantu: menambahkan spasi di belakang teks sampai sepanjang "lebar"
+string kolom(string teks, int lebar) {
+    while ((int)teks.length() < lebar) {
+        teks += ' ';
+    }
+    return teks;
+}
+
 // Fungsi untuk menukar dua tugas menggunakan pointer
 void swapTugas(Tugas* a, Tugas* b) {
-    // TODO (Orang C - Pointer):
-    // Tukar isi *a dan *b menggunakan variabel sementara Tugas temp
+    Tugas temp = *a;
+    *a = *b;
+    *b = temp;
 }
 
 // Fungsi untuk mengurutkan daftar tugas berdasarkan skor urgensi secara rekursif (Bubble Sort)
 void urutkanPrioritasRekursif(Tugas* daftar, int n) {
-    // TODO (Orang C - Rekursif):
-    // Implementasi Bubble Sort Rekursif (urutkan skorUrgensi terbesar -> terkecil)
-    // Base case: if (n <= 1) return;
-    // Loop i dari 0 sampai n - 2: jika daftar[i].skorUrgensi < daftar[i + 1].skorUrgensi, panggil swapTugas(&daftar[i], &daftar[i + 1])
-    // Recursive call: urutkanPrioritasRekursif(daftar, n - 1);
+    // Base case: array dengan 0 atau 1 elemen sudah terurut
+    if (n <= 1) return;
+
+    // Satu putaran bubble sort: skor terkecil "tenggelam" ke posisi paling akhir
+    for (int i = 0; i < n - 1; i++) {
+        if (daftar[i].skorUrgensi < daftar[i + 1].skorUrgensi) {
+            swapTugas(&daftar[i], &daftar[i + 1]);
+        }
+    }
+
+    // Recursive call: urutkan sisa elemen (tanpa elemen terakhir)
+    urutkanPrioritasRekursif(daftar, n - 1);
 }
 
 // Fungsi untuk menampilkan daftar tugas yang sudah diurutkan berdasarkan prioritas
 void lihatTugasPrioritas(Tugas* daftar, int jmlTugas) {
-    // TODO (Orang C - Read):
-    // 1. Cek jika jmlTugas == 0, tampilkan pesan masih kosong & return
-    // 2. Panggil urutkanPrioritasRekursif(daftar, jmlTugas)
-    // 3. Tampilkan daftar tugas berurutan lengkap dengan skor dan tentukanStatus(daftar[i].skorUrgensi)
-    // 4. Tampilkan rekomendasi utama: tugas urutan ke-1 (daftar[0].nama)
-    cout << "[Info] Fitur Lihat Tugas Berdasarkan Prioritas (Kavling Orang C) belum diisi." << endl;
+    // 1. Cek jika daftar kosong
+    if (jmlTugas == 0) {
+        cout << "\n[!] Daftar tugas masih kosong." << endl;
+        return;
+    }
+
+    // 2. Urutkan berdasarkan skor urgensi (terbesar -> terkecil)
+    urutkanPrioritasRekursif(daftar, jmlTugas);
+
+    // 3. Tampilkan tabel
+    cout << "\n--- URUTAN PRIORITAS TUGAS (TERDARURAT -> SANTAI) ---" << endl;
+
+    cout << kolom("No", 2)       << " | "
+         << kolom("Tugas", 21)   << " | "
+         << kolom("Matkul", 17)  << " | "
+         << kolom("Deadline", 8) << " | "
+         << kolom("Sulit", 5)    << " | "
+         << kolom("Skor", 4)     << " | "
+         << "Status" << endl;
+
+    cout << string(105, '-') << endl;
+
+    for (int i = 0; i < jmlTugas; i++) {
+        string deadline = to_string(daftar[i].sisaHari) + " hari";
+        string sulit    = to_string(daftar[i].tingkatSulit) + "/10";
+
+        cout << kolom(to_string(i + 1), 2)                 << " | "
+             << kolom(daftar[i].nama, 21)                  << " | "
+             << kolom(daftar[i].matkul, 17)                << " | "
+             << kolom(deadline, 8)                         << " | "
+             << kolom(sulit, 5)                            << " | "
+             << kolom(to_string(daftar[i].skorUrgensi), 4) << " | "
+             << tentukanStatus(daftar[i].skorUrgensi) << endl;
+    }
+
+    cout << string(105, '-') << endl;
+
+    // 4. Rekomendasi utama: tugas urutan pertama
+    cout << "Rekomendasi TaskRadar: Segera selesaikan \"" << daftar[0].nama
+         << "\" terlebih dahulu!" << endl;
 }
 
 // batas bawah orang C
